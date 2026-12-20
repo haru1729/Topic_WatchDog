@@ -9,10 +9,11 @@ class TopicWatchdog(Node):
         super().__init__("watchdog_node")
         self.thresh_delay = 2.0
         self.thresh_lost = 5.0
-        self.check_period = 0.5
+        self.check_period = 0.1
 
         self.last_msg_time = None
         self.state = "WAITING"
+        self.get_logger().info(f"{self.state}: 受信を待機中")
         self.sub = self.create_subscription(String, "chatter", self.cb, 10)
         self.create_timer(self.check_period, self.check_timeout)
 
@@ -43,6 +44,9 @@ def main(args=None):
     rclpy.init()
     node = TopicWatchdog()
     rclpy.spin(node)
+    
+    node.destroy_node()
+    rclpy.shutdown()
     
 if __name__ == "__main__":
     main()

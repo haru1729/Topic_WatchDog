@@ -2,19 +2,47 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 
-thresh_delay = 2.0
-thresh_lost = 5.0
 
-class TopicWatchdog(Node)
+
+class TopicWatchdog(Node):
     def __init__(self):
         super().__init__("watchdog_node")
-        
+        self.thresh_delay = 2.0
+        self.thresh_lost = 5.0
+        self.check_period = 0.5
+
         self.last_msg_time = None
-        self.state = "WATING"
-        self.sub = self.subscription(String, chatter, cb, 10)
+        self.state = "WAITING"
+        self.sub = self.create_subscription(String, "chatter", self.cb, 10)
+        self.create_timer(self.check_period, self.check_timeout)
 
     def cb(self, msg):
         self.last_msg_time = self.get_clock().now()
-        if self.state != 'OK':
-            self.state = 'OK'
-            self.get_logger().info('OK: chatter から受信中')
+        if self.state != "OK":
+            self.state = "OK"
+            self.get_logger().info("OK: chatter から受信中")
+            
+    def check_timeout(self):
+        if self.last_msg_time is None:
+            return
+        
+        elapsed = (self.get_clock().now() - self.last_msg_time).nanoseconds / 1e9
+        
+        if elapsed >= self.thresh_lost:
+            new_state = "LOST"
+        elif elapsed >= self.thresh_delay:
+            new_state = "DELAY"
+        else:
+            new_state = "OK"
+        
+        if new_state != self.state:
+            self.state = new_state
+            self.get_logger().warn(f"{new_state}: 経過時間 {elapsed:.1f}秒")
+
+def main(args=None):
+    rclpy.init()
+    node = TopicWatchdog()
+    rclpy.spin(node)
+    
+if __name__ == "__main__":
+    main()

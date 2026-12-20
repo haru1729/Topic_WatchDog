@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'watchdog_node = topic_watchdog.watchdog_node:main',
         ],
     },
 )

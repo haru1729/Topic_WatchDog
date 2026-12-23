@@ -1,0 +1,12 @@
+name: test
+on: push
+jobs: 
+  test:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: topic_watchdog_ws/src/topic_watchdog
+      - name: build and test
+        run: bash -xv ./topic_watchdog_ws/src/topic_watchdog/test/test.bash $GITHUB_WORKSPACE

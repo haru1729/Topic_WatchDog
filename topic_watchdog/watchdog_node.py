@@ -2,12 +2,11 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 
-
-
 class TopicWatchdog(Node):
     def __init__(self):
         super().__init__("watchdog_node")
         
+        #パラメータの設定
         self.declare_parameter("topic_name", "chatter")
         self.topic_name = self.get_parameter("topic_name").value
         
@@ -20,13 +19,15 @@ class TopicWatchdog(Node):
         self.get_logger().info(f"{self.state}: {self.topic_name} の受信を待機中")
         self.sub = self.create_subscription(String, self.topic_name, self.cb, 10)
         self.create_timer(self.check_period, self.check_timeout)
-
+    
+    #コールバック関数の定義
     def cb(self, msg):
         self.last_msg_time = self.get_clock().now()
         if self.state != "OK":
             self.state = "OK"
             self.get_logger().info(f"OK: {self.topic_name} から受信中")
-            
+    
+    #通信状況確認
     def check_timeout(self):
         if self.last_msg_time is None:
             return

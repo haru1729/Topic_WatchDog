@@ -1,8 +1,0 @@
-Metadata-Version: 2.1
-Name: topic-watchdog
-Version: 0.0.0
-Summary: Monitors the receive interval of the topics specified by parameters and reports delay and loss.
-Maintainer: haruto
-Maintainer-email: harumaki.1729@gmail.com
-License: BSD-3-Clause
-Provides-Extra: test

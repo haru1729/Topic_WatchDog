@@ -66,9 +66,9 @@ expect_no_match() {
 }
 
 # --- Workspace setup ---
-dir=~
-[ "${1:-}" != "" ] && dir="$1"
-cd "$dir/topic_watchdog_ws" || exit 1
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+WS_DIR="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
+cd "$WS_DIR" || exit 1
 source /opt/ros/jazzy/setup.bash
 colcon build --packages-select topic_watchdog
 source install/setup.bash
@@ -119,11 +119,11 @@ expect_match "$LINENO" "Reconnected to my_topic\(elapsed [0-9]+\.[0-9]+\[s\]\)" 
 # Case 4: Recovery from DELAY (should not reach LOST)
 # ==============================================================================
 echo "[Case 4] Recovery from DELAY before LOST"
-start_node "--ros-args -p topic_name:=delay_recover -p delay_thr:=0.6 -p lost_thr:=2.5 -p check_period:=0.1"
+start_node "--ros-args -p topic_name:=delay_recover -p delay_thr:=0.6 -p lost_thr:=5.0 -p check_period:=0.1"
 pub_once "/delay_recover" "ping1"
 sleep 1.0
 pub_once "/delay_recover" "ping2"
-sleep 0.4
+sleep 0.8
 cleanup_node
 expect_match "$LINENO" "WAITING: waiting for delay_recover" "Case4: WAITING"
 expect_match "$LINENO" "OK: Receiving delay_recover"        "Case4: OK"

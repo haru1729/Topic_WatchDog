@@ -13,7 +13,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='haruto',
+    maintainer='Haruto Handa',
     maintainer_email='harumaki.1729@gmail.com',
     description='Monitors the receive interval of the topics specified by parameters and reports delay and loss.',
     license='BSD-3-Clause',

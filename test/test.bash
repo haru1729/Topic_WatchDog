@@ -1,6 +1,6 @@
 #!/bin/bash
-#SPDX-FileCopyrightText: 2026 Haruto Handa
-#SPDX-License-Identifier: BSD-3-Clause
+# SPDX-FileCopyrightText: 2026 Haruto Handa
+# SPDX-License-Identifier: BSD-3-Clause
 
 res=0
 pass_count=0

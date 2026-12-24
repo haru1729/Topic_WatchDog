@@ -1,5 +1,5 @@
-#SPDX-FileCopyrightText: 2026 Haruto Handa
-#SPDX-License-Identifier: BSD-3-Clause
+# SPDX-FileCopyrightText: 2026 Haruto Handa
+# SPDX-License-Identifier: BSD-3-Clause
 from setuptools import find_packages, setup
 
 package_name = 'topic_watchdog'
